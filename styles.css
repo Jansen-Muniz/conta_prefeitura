@@ -16,13 +16,13 @@ body {
 h1 {
   font-weight: 600;
   margin: 25px;
-  letter-spacing: .3px;
+  letter-spacing: 0.3px;
 }
 
 .logo {
   width: 20%;
   height: auto;
-  border-radius: .8rem;
+  border-radius: 0.8rem;
 }
 
 #content {
@@ -93,7 +93,7 @@ table {
   font-size: 18px;
   overflow: hidden;
   border-radius: 12px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, .08);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
 }
 
 /* cabeçalho moderno */
@@ -124,7 +124,6 @@ td {
   font-weight: 500;
 }
 
-
 /* zebra suave */
 tbody tr:nth-child(even) {
   background: #fafafa;
@@ -145,7 +144,9 @@ tr:hover .btn {
 }
 
 .btn {
-  transition: opacity 0.15s, transform 0.15s;
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
 }
 
 .btn:hover {
@@ -163,9 +164,10 @@ button {
   /* animação suave */
 }
 
-.botao-gerar-pdf, #btnAdd {
+.botao-gerar-pdf,
+#btnAdd {
   margin: 10px;
-  padding: .5rem;
+  padding: 0.5rem;
   font-size: 15px;
 }
 
@@ -206,8 +208,8 @@ button {
   border-radius: 12px;
   min-width: 280px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
-  animation: fadeIn .15s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.15s ease;
 }
 
 .modal-actions {
@@ -238,10 +240,165 @@ button {
   background: #dc2626;
 }
 
+/* =========================
+   ESTILO EXCLUSIVO DO PDF
+========================= */
+
+#content.gerando-pdf {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 0;
+  box-shadow: none;
+  color: #222222;
+}
+
+/* LOGO */
+
+#content.gerando-pdf .logo {
+  display: block;
+  width: 160px;
+  max-height: 140px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  border-radius: 10px;
+}
+
+/* TÍTULO */
+
+#content.gerando-pdf h1 {
+  margin: 12px 0 28px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-align: center;
+  color: #16365c;
+}
+
+/* TABELA */
+
+#content.gerando-pdf table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 11px;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* LARGURA DAS COLUNAS */
+
+#content.gerando-pdf th:nth-child(1),
+#content.gerando-pdf td:nth-child(1) {
+  width: 12%;
+}
+
+#content.gerando-pdf th:nth-child(2),
+#content.gerando-pdf td:nth-child(2) {
+  width: 30%;
+}
+
+#content.gerando-pdf th:nth-child(3),
+#content.gerando-pdf td:nth-child(3) {
+  width: 25%;
+}
+
+#content.gerando-pdf th:nth-child(4),
+#content.gerando-pdf td:nth-child(4) {
+  width: 15%;
+}
+
+#content.gerando-pdf th:nth-child(5),
+#content.gerando-pdf td:nth-child(5) {
+  width: 18%;
+}
+
+/* CABEÇALHO DA TABELA */
+
+#content.gerando-pdf thead {
+  background: #1e3a5f;
+  color: #ffffff;
+}
+
+#content.gerando-pdf th {
+  padding: 12px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #1e3a5f;
+}
+
+/* CÉLULAS */
+
+#content.gerando-pdf td {
+  padding: 10px 7px;
+  font-size: 11px;
+  color: #1f2937;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #d5dbe3;
+  overflow-wrap: break-word;
+}
+
+/* DESCRIÇÃO E EVENTO */
+
+/* CENTRALIZAÇÃO DOS DADOS */
+#content.gerando-pdf td {
+  text-align: center;
+}
+
+/* DATA */
+
+#content.gerando-pdf td:nth-child(4) {
+  white-space: nowrap;
+}
+
+/* VALOR */
+
+#content.gerando-pdf .col-valor {
+  text-align: center;
+  white-space: nowrap;
+}
+
+#content.gerando-pdf .valor {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* REMOVE EFEITOS DA TELA */
+
+#content.gerando-pdf tbody tr {
+  background: #ffffff;
+  animation: none;
+}
+
+#content.gerando-pdf tbody tr:nth-child(even) {
+  background: #f5f7fa;
+}
+
+/* TOTAL */
+
+#content.gerando-pdf tfoot td {
+  padding: 13px 8px;
+  background: #e2eaf4;
+  color: #16365c;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid #b8c9dc;
+}
+
+#content.gerando-pdf tfoot td:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: scale(.95);
+    transform: scale(0.95);
   }
 
   to {
@@ -262,9 +419,9 @@ button {
   padding: 1px;
   color: #b8bdcd;
   opacity: 0;
-  transition: .2s;
+  transition: 0.2s;
   display: none;
-  transition: opacity .15s ease;
+  transition: opacity 0.15s ease;
 }
 
 .btn-editar:hover {
@@ -287,7 +444,7 @@ button {
 ========================= */
 
 tr {
-  animation: fade .2s ease;
+  animation: fade 0.2s ease;
 }
 
 @keyframes fade {
@@ -320,8 +477,8 @@ tfoot td {
 ========================= */
 
 @media print {
-
-  html, body {
+  html,
+  body {
     background: #ffffff !important;
     color: #000000 !important;
     -webkit-print-color-adjust: exact !important;
@@ -341,7 +498,8 @@ tfoot td {
     border: 1px solid #000 !important;
   }
 
-  th, td {
+  th,
+  td {
     color: #000 !important;
     border: 1px solid #000 !important;
   }
