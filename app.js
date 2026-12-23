@@ -13,7 +13,7 @@ btnGenerate.addEventListener("click", async () => {
     margin: [12, 10, 12, 10],
     filename: "conta_prefeitura.pdf",
     html2canvas: {
-      scale: 1,
+      scale: 2,
       useCORS: true,
       backgroundColor: "#ffffff",
     },

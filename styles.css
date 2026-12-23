@@ -368,6 +368,16 @@ button {
   color: #111827;
 }
 
+/* CONTROLE DE QUEBRA DE PÁGINA */
+#content.gerando-pdf thead {
+  display: table-header-group;
+}
+
+#content.gerando-pdf tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 /* REMOVE EFEITOS DA TELA */
 
 #content.gerando-pdf tbody tr {
@@ -384,7 +394,7 @@ button {
 #content.gerando-pdf tfoot td {
   padding: 13px 8px;
   background: #e2eaf4;
-  color: #16365c;
+  color: #001f44;
   font-size: 13px;
   font-weight: 800;
   border: 1px solid #b8c9dc;
