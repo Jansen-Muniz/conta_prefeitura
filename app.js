@@ -6,44 +6,142 @@ let linhaDuplicar = null;
 let linhaEdicao = null;
 
 btnGenerate.addEventListener("click", async () => {
-  const content = document.querySelector("#content");
-  const elementos = document.querySelectorAll(".no-print");
+  const { jsPDF } = window.jspdf;
 
-  const options = {
-    margin: [12, 10, 12, 10],
-    filename: "conta_prefeitura.pdf",
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#ffffff",
-    },
-    jsPDF: {
-      unit: "mm",
-      format: "a4",
-      orientation: "portrait",
-    },
-    pagebreak: {
-      mode: ["css", "legacy"],
-    },
-  };
-
-  content.classList.add("gerando-pdf");
-
-  elementos.forEach((e) => {
-    e.dataset.displayOriginal = e.style.display;
-    e.style.display = "none";
+  const doc = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format: "a4",
   });
 
-  try {
-    await html2pdf().set(options).from(content).save();
-  } finally {
-    elementos.forEach((e) => {
-      e.style.display = e.dataset.displayOriginal;
-      delete e.dataset.displayOriginal;
-    });
+  const content = document.querySelector("#content");
+  const logo = content.querySelector(".logo");
+  const titulo = content.querySelector("h1");
 
-    content.classList.remove("gerando-pdf");
+  const linhas = Array.from(document.querySelectorAll("#corpoTabela tr"));
+
+  const margem = 10;
+  const larguraPagina = 210;
+  const centro = larguraPagina / 2;
+
+  // Logo
+  if (logo && logo.complete && logo.naturalWidth > 0) {
+    const canvas = document.createElement("canvas");
+    canvas.width = logo.naturalWidth;
+    canvas.height = logo.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    const raio = 12;
+
+    ctx.beginPath();
+    ctx.roundRect(0, 0, canvas.width, canvas.height, raio);
+    ctx.clip();
+
+    ctx.drawImage(logo, 0, 0);
+
+    ctx.drawImage(logo, 0, 0);
+
+    const imagem = canvas.toDataURL("image/png");
+
+    const larguraLogo = 48;
+    const alturaLogo = (logo.naturalHeight / logo.naturalWidth) * larguraLogo;
+
+    doc.addImage(
+      imagem,
+      "PNG",
+      centro - larguraLogo / 2,
+      10,
+      larguraLogo,
+      alturaLogo,
+    );
   }
+
+  // Título
+  const alturaLogo = 38;
+  const tituloY = 10 + alturaLogo + 8;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
+  doc.setTextColor(22, 54, 92);
+
+  doc.text(titulo.textContent.trim(), centro, tituloY, { align: "center" });
+
+  // Dados da tabela
+  const dados = linhas.map((linha) =>
+    Array.from(linha.querySelectorAll("td")).map((celula) => {
+      const valor = celula.querySelector(".valor");
+      return valor ? valor.textContent.trim() : celula.textContent.trim();
+    }),
+  );
+
+  // Total
+  const total = document.querySelector("#total").textContent.trim();
+
+  doc.autoTable({
+    startY: tituloY + 12,
+    margin: { left: margem, right: margem, top: 12, bottom: 8 },
+    head: [
+      [
+        "QUANTIDADE",
+        "DESCRIÇÃO DO PRODUTO",
+        "EVENTO/LOCAL",
+        "DATA",
+        "VALOR R$",
+      ],
+    ],
+    body: dados,
+    theme: "grid",
+    styles: {
+      font: "helvetica",
+      fontSize: 9,
+      cellPadding: 3,
+      halign: "center",
+      valign: "middle",
+      textColor: [31, 41, 55],
+      lineColor: [213, 219, 227],
+      lineWidth: 0.2,
+    },
+    headStyles: {
+      fillColor: [30, 58, 95],
+      textColor: [255, 255, 255],
+      fontStyle: "bold",
+    },
+    alternateRowStyles: {
+      fillColor: [245, 247, 250],
+    },
+    columnStyles: {
+      0: { cellWidth: 28 },
+      1: { cellWidth: 47 },
+      2: { cellWidth: 44 },
+      3: { cellWidth: 31 },
+      4: { cellWidth: 40 },
+    },
+    rowPageBreak: "avoid",
+    showHead: "everyPage",
+  });
+
+  // Total somente após a última linha
+  const finalY = doc.lastAutoTable.finalY + 4;
+
+  if (finalY > 275) {
+    doc.addPage();
+  }
+
+  const yTotal = finalY > 275 ? 20 : finalY;
+
+  doc.setFillColor(226, 234, 244);
+  doc.setDrawColor(184, 201, 220);
+  doc.rect(margem, yTotal - 6, 190, 12, "FD");
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(11);
+  doc.setTextColor(22, 54, 92);
+
+  doc.text("TOTAL", 15, yTotal + 1);
+  doc.text(`R$ ${total}`, 195, yTotal + 1, { align: "right" });
+
+  doc.save("conta_prefeitura.pdf");
 });
 
 const add = (qtdParam, descParam, eventoParam, dataParam, valorParam) => {
